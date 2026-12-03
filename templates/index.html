@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GeoTransform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+    <div class="logo">
+        <span class="logo-icon">G</span>
+        GeoTransform
+    </div>
+
+    <div class="nav-label">
+        Geometry Transformation
+    </div>
+
+    <nav class="nav-menu">
+        <a href="#materi">Materi</a>
+    </nav>
+</header>
+
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="eyebrow">MATHEMATICS • GEOMETRY</span>
+
+            <h1>Explore Geometric<br>Transformations.</h1>
+
+            <p>
+                Pelajari perubahan posisi dan bentuk bangun geometri
+                melalui komposisi translasi, rotasi, dan refleksi.
+            </p>
+        </section>
+
+
+        <div class="workspace">
+
+            <!-- PANEL INPUT -->
+
+            <section class="panel input-panel">
+
+                <div class="section-heading">
+                    <span class="step">01</span>
+                    <div>
+                        <h2>Bangun Geometri</h2>
+                        <p>Tentukan objek yang ingin ditransformasikan.</p>
+                    </div>
+                </div>
+
+                <label for="bangun">Pilih bangun</label>
+
+                <select id="bangun">
+                    <option value="Segitiga">Segitiga</option>
+                    <option value="Persegi">Persegi</option>
+                    <option value="Persegi Panjang">Persegi Panjang</option>
+                    <option value="Trapesium">Trapesium</option>
+                    <option value="Lingkaran">Lingkaran</option>
+                </select>
+
+                <div id="koordinat"></div>
+
+
+                <div class="divider"></div>
+
+
+                <div class="section-heading">
+                    <span class="step">02</span>
+                    <div>
+                        <h2>Komposisi Transformasi</h2>
+                        <p>Pilih urutan transformasi yang diinginkan.</p>
+                    </div>
+                </div>
+
+                <div class="add-transform">
+
+                    <select id="jenis-transformasi">
+                        <option value="translasi">Translasi</option>
+                        <option value="rotasi">Rotasi</option>
+                        <option value="refleksi">Refleksi</option>
+                    </select>
+
+                    <button type="button" id="tambah">
+                        + Tambahkan
+                    </button>
+
+                </div>
+
+                <div id="daftar-transformasi"></div>
+
+                <button type="button" id="hitung" class="primary-button">
+                    Hitung Transformasi
+                    <span>→</span>
+                </button>
+
+                <p id="pesan"></p>
+
+            </section>
+
+
+            <!-- PANEL VISUALISASI -->
+
+            <section class="panel visual-panel">
+
+                <div class="visual-header">
+                    <div>
+                        <span class="eyebrow">VISUALIZATION</span>
+                        <h2>Bidang Koordinat</h2>
+                    </div>
+
+                    <span class="live-label">
+                        <span></span> Interactive Result
+                    </span>
+                </div>
+
+                <div class="canvas-wrapper">
+                    <canvas id="bidang"></canvas>
+
+                    <div id="placeholder">
+                        <div class="placeholder-icon">◇</div>
+                        <h3>Belum ada visualisasi</h3>
+                        <p>
+                            Masukkan koordinat dan pilih transformasi
+                            untuk melihat hasilnya.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="legend" id="legend">
+                    <div>
+                        <span class="legend-dot blue"></span>
+                        Bangun awal
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="result-heading">
+                    <div>
+                        <span class="eyebrow">RESULT</span>
+                        <h2>Koordinat Setiap Tahap</h2>
+                    </div>
+                </div>
+
+                <div id="hasil-tabel" class="table-wrapper">
+                    <p class="empty-result">
+                        Hasil koordinat akan ditampilkan di sini.
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer>
+            <p>GeoTransform © 2026 — Geometry Made Understandable.</p>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<!-- ================================= -->
+<!-- MATERI TRANSFORMASI GEOMETRI -->
+<!-- ================================= -->
+
+<section id="materi" class="materi-section">
+
+    <div class="materi-header">
+        <span class="materi-label">PEMBELAJARAN MATEMATIKA</span>
+        <h2>Materi Transformasi Geometri</h2>
+        <p>
+            Pelajari konsep dasar, rumus, dan contoh perhitungan
+            dari berbagai jenis transformasi geometri.
+        </p>
+    </div>
+
+    <!-- MATERI TRANSLASI -->
+    <div class="materi-card">
+        <h3>01. Translasi</h3>
+
+        <p>
+            Translasi adalah transformasi yang memindahkan setiap
+            titik suatu bangun dengan jarak dan arah tertentu
+            tanpa mengubah bentuk maupun ukurannya.
+        </p>
+
+        <h4>Rumus Translasi</h4>
+
+        <div class="rumus-box">
+            <p>T(a,b) : (x,y) → (x+a,y+b)</p>
+            <p>
+                x' = x + a
+                <br>
+                y' = y + b
+            </p>
+        </div>
+
+        <h4>Matriks Translasi</h4>
+
+        <div class="rumus-box">
+            <p>
+                (x', y') = (x, y) + (a, b)
+            </p>
+        </div>
+
+        <p><strong>Keterangan:</strong></p>
+        <ul>
+            <li>x dan y adalah koordinat awal.</li>
+            <li>x' dan y' adalah koordinat bayangan.</li>
+            <li>a adalah pergeseran horizontal.</li>
+            <li>b adalah pergeseran vertikal.</li>
+        </ul>
+
+        <h4>Contoh Soal</h4>
+        <p>
+            Titik A(3,4) ditranslasikan oleh T(2,-1).
+            Tentukan koordinat bayangan titik A!
+        </p>
+
+        <div class="contoh-box">
+            x' = 3 + 2 = 5
+            <br>
+            y' = 4 + (-1) = 3
+            <br><br>
+            <strong>Hasil: A'(5,3)</strong>
+        </div>
+    </div>
+
+    <!-- MATERI REFLEKSI -->
+    <div class="materi-card">
+        <h3>02. Refleksi</h3>
+
+        <p>
+            Refleksi adalah transformasi yang menghasilkan bayangan
+            suatu titik atau bangun terhadap garis atau titik tertentu.
+            Transformasi ini dapat diibaratkan seperti pencerminan.
+        </p>
+
+        <h4>Rumus Refleksi</h4>
+
+        <div class="rumus-box">
+            <p>Terhadap sumbu X:</p>
+            <p>(x,y) → (x,-y)</p>
+        </div>
+
+        <div class="rumus-box">
+            <p>Terhadap sumbu Y:</p>
+            <p>(x,y) → (-x,y)</p>
+        </div>
+
+        <div class="rumus-box">
+            <p>Terhadap titik asal O(0,0):</p>
+            <p>(x,y) → (-x,-y)</p>
+        </div>
+
+        <div class="rumus-box">
+            <p>Terhadap garis y = x:</p>
+            <p>(x,y) → (y,x)</p>
+        </div>
+
+        <div class="rumus-box">
+            <p>Terhadap garis y = -x:</p>
+            <p>(x,y) → (-y,-x)</p>
+        </div>
+
+        <h4>Contoh Soal</h4>
+        <p>
+            Titik B(4,3) dicerminkan terhadap sumbu X.
+            Tentukan koordinat bayangannya!
+        </p>
+
+        <div class="contoh-box">
+            (x,y) → (x,-y)
+            <br>
+            B(4,3) → B'(4,-3)
+            <br><br>
+            <strong>Hasil: B'(4,-3)</strong>
+        </div>
+    </div>
+
+    <!-- MATERI ROTASI -->
+    <div class="materi-card">
+        <h3>03. Rotasi</h3>
+
+        <p>
+            Rotasi adalah transformasi yang memutar suatu titik
+            atau bangun terhadap pusat tertentu dengan sudut
+            dan arah perputaran tertentu.
+        </p>
+
+        <h4>Rumus Rotasi terhadap O(0,0)</h4>
+
+        <div class="rumus-box">
+            <p>Rotasi 90° berlawanan arah jarum jam:</p>
+            <p>(x,y) → (-y,x)</p>
+        </div>
+
+        <div class="rumus-box">
+            <p>Rotasi 180°:</p>
+            <p>(x,y) → (-x,-y)</p>
+        </div>
+
+        <div class="rumus-box">
+            <p>Rotasi 270° berlawanan arah jarum jam:</p>
+            <p>(x,y) → (y,-x)</p>
+        </div>
+
+        <h4>Rumus Umum Rotasi</h4>
+
+        <div class="rumus-box">
+            <p>
+                x' = x cos θ - y sin θ
+                <br>
+                y' = x sin θ + y cos θ
+            </p>
+        </div>
+
+        <h4>Rotasi dengan Pusat P(h,k)</h4>
+
+        <div class="rumus-box">
+            <p>
+                x' = h + (x-h) cos θ - (y-k) sin θ
+                <br><br>
+                y' = k + (x-h) sin θ + (y-k) cos θ
+            </p>
+        </div>
+
+        <h4>Contoh Soal</h4>
+        <p>
+            Titik C(2,1) dirotasikan sebesar 90° berlawanan
+            arah jarum jam terhadap titik pusat O(0,0).
+            Tentukan bayangannya!
+        </p>
+
+        <div class="contoh-box">
+            (x,y) → (-y,x)
+            <br>
+            C(2,1) → C'(-1,2)
+            <br><br>
+            <strong>Hasil: C'(-1,2)</strong>
+        </div>
+    </div>
+
+</section>
+
+</body>
+</html>
